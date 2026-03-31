@@ -1,0 +1,745 @@
+import React, { useState, useEffect } from 'react';
+import { Youtube, Instagram, Mail, Calendar, Bell, User, Home, Play, ExternalLink, Radio, Send, Image as ImageIcon, Trophy, ChevronRight, MessageSquare, Globe, BookOpen, Copy, Check, Clock, Sparkles, Menu, X, Timer, Cpu, Infinity, Share2, Layers, ShieldCheck, FileText, Heart, BarChart3, Users, Handshake, UserPlus, ClipboardCheck, Shield, PenTool, Camera, Code, Crown, Star, ArrowUpRight, Palette, Twitter } from 'lucide-react';
+
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [copied, setCopied] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // 更新版本與時間資訊
+  const lastUpdateTime = "2026年03月30日 21:31:00 (UTC+8)";
+  const buildVersion = "V2.260403";
+
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  
+  useEffect(() => {
+    const targetDate = new Date('2026-05-01T21:00:00+08:00').getTime();
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if (distance < 0) {
+        clearInterval(interval);
+        setTimeLeft(null);
+      } else {
+        setTimeLeft({
+          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((distance % (1000 * 60)) / (1000 * 60)),
+          seconds: Math.floor((distance % (1000 * 60)) / 1000)
+        });
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // 成員資料與圖片
+  const avatarUrl = "https://github.com/user-attachments/assets/a176465c-f878-4a27-a6be-2018aa140abc"; 
+  const brotherAvatarUrl = "https://github.com/user-attachments/assets/c03e1e03-e701-4b9a-ba27-172efce7f9e3";
+  const yulinAvatarUrl = "https://github.com/user-attachments/assets/8cc19723-8e48-4676-938d-74fe8997dce5";
+
+  // 連結資訊
+  const youtubeUrl = "https://youtube.com/@yqdmg_ayu-owo";
+  const brotherYoutubeUrl = "https://youtube.com/@yqdmg_didi";
+  const yulinIgUrl = "https://www.instagram.com/yulinch1";
+  const yulinYoutubeUrl = "https://youtube.com/@yulinomi";
+  const yulinXUrl = "https://x.com/xyo85d?s=21";
+
+  const liveUrl = "https://youtube.com/@yqdmg_ayu-owo/live";
+  const igMainUrl = "https://www.instagram.com/ken_kwok_yqdmg_0903"; 
+  const igSubUrl = "https://www.instagram.com/ayu_719.0903"; 
+  const contactEmail = "ytyqdmgstuidoteam@gmail.com";
+  const discordUrl = "https://discord.gg/ejNTTkz9EM";
+  const googleFormUrl = "https://forms.gle/eipg3EjKi4TajTQa7";
+  
+  const tosUrl = "https://ayu001368-terms-of-service.mystrikingly.com/";
+  const privacyUrl = "https://ayu001368-privacy-policy.mystrikingly.com/";
+  
+  const targetSubs = 443; 
+  const targetViews = 46429; 
+
+  const navItems = [
+    { id: 'home', label: '首頁', icon: <Home size={18}/> },
+    { id: 'about', label: '關於我', icon: <User size={18}/> },
+    { id: 'announcement', label: '最新公告', icon: <Bell size={18}/> },
+    { id: 'schedule', label: '時間表', icon: <Calendar size={18}/> },
+    { id: 'team', label: '團隊成員', icon: <Users size={18}/> },
+    { id: 'partners', label: '合作夥伴', icon: <Handshake size={18}/> },
+    { id: 'join', label: '加入我們', icon: <UserPlus size={18}/> },
+  ];
+
+  const SectionHeaderHighlight = ({ icon: Icon, title, sub, colorClass = "from-indigo-600/20 to-transparent", iconColor = "text-indigo-400" }) => (
+    <div className="relative group overflow-hidden rounded-3xl border border-white/5 bg-zinc-800/30 mb-8 transition-all hover:border-white/10 shadow-xl">
+      <div className={`absolute inset-0 bg-gradient-to-r ${colorClass} opacity-50 group-hover:opacity-70 transition-opacity`}></div>
+      <div className="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-all group-hover:scale-110">
+        <Icon size={120} />
+      </div>
+      <div className="relative p-6 flex items-center justify-between">
+        <div className="flex items-center gap-5">
+          <div className={`w-12 h-12 rounded-2xl bg-zinc-900/80 border border-white/5 flex items-center justify-center ${iconColor} shadow-inner`}>
+            <Icon size={24} />
+          </div>
+          <div className="flex flex-col text-left">
+            <div className="flex items-center gap-2">
+              <span className="text-white font-black text-lg tracking-widest">{title}</span>
+              <span className="text-zinc-600 font-bold">/</span>
+            </div>
+            <span className="text-zinc-500 font-bold text-[10px] tracking-[0.3em] uppercase">{sub}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const milestones = [
+    { date: "2020年7月19日", title: "創立頻道" },
+    { date: "2023年2月25日", title: "主頻道破 100 訂閱" },
+    { date: "2023年5月21日", title: "主頻道觀看次數破 10,000" },
+    { date: "2023年6月29日", title: "主頻道破 200 訂閱" },
+    { date: "2023年10月2日", title: "主頻道觀看次數破 20,000" },
+    { date: "2024年4月28日", title: "主頻道觀看次數破 30,000" },
+    { date: "2024年12月3日", title: "主頻道破 300 訂閱" },
+    { date: "2025年5月18日", title: "主頻道觀看次數破 40,000" },
+    { date: "2025年8月17日", title: "主頻道破 400 訂閱" }
+  ];
+
+  const videoHighlights = [
+    { id: "v3", title: "最新發布影片", url: "https://youtu.be/5pOpti4YLNs?si=fnk3OkyJfv_x06YS", thumbnail: "https://img.youtube.com/vi/5pOpti4YLNs/maxresdefault.jpg", tag: "Latest" },
+    { id: "v1", title: "精選內容回顧", url: "https://youtu.be/jP8EE8Nf8dE", thumbnail: "https://img.youtube.com/vi/jP8EE8Nf8dE/maxresdefault.jpg", tag: "Highlights" }
+  ];
+
+  const copyEmail = () => {
+    const el = document.createElement('textarea');
+    el.value = contactEmail;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handlePageChange = (pageId) => {
+    setCurrentPage(pageId);
+    setIsMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderContent = () => {
+    switch (currentPage) {
+      case 'home':
+        return (
+          <div className="space-y-12 animate-in fade-in zoom-in-95 duration-700">
+            <div className="space-y-6 text-left">
+              <div className="space-y-2">
+                <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white/90">阿羽個人網站</h2>
+                <div className="flex items-center gap-3 text-indigo-400/50 font-bold tracking-widest text-[10px] uppercase">
+                  <span>Gaming</span><span className="w-1 h-1 bg-white/20 rounded-full"></span>
+                  <span>Daily</span><span className="w-1 h-1 bg-white/20 rounded-full"></span>
+                  <span>Vlog</span>
+                </div>
+              </div>
+
+              {timeLeft ? (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 px-1">
+                    <Sparkles size={12} className="text-indigo-400" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">特別活動</span>
+                      <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                      <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Special Event</span>
+                    </div>
+                  </div>
+                  <div className="bg-indigo-500/5 border border-indigo-500/20 rounded-2xl p-4 flex flex-col gap-3">
+                    <div className="flex items-center gap-2 text-indigo-400">
+                      <Timer size={14} />
+                      <span className="text-[10px] font-black uppercase tracking-widest">5月1日正式回歸倒數</span>
+                    </div>
+                    <div className="flex gap-4">
+                      {[{ label: 'Days', val: timeLeft.days }, { label: 'Hrs', val: timeLeft.hours }, { label: 'Min', val: timeLeft.minutes }, { label: 'Sec', val: timeLeft.seconds }].map((t, i) => (
+                        <div key={i} className="flex flex-col items-start">
+                          <span className="text-2xl font-black text-white/90 tabular-nums">{String(t.val).padStart(2, '0')}</span>
+                          <span className="text-[8px] text-zinc-600 font-bold uppercase tracking-tighter">{t.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-green-500/5 border border-green-500/20 rounded-2xl p-4 flex items-center gap-3 text-green-400">
+                  <Sparkles size={16} />
+                  <span className="text-xs font-black uppercase tracking-widest">阿羽已經正式回歸！</span>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 px-1 text-left">
+                  <BarChart3 size={12} className="text-red-500" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-black text-red-500 uppercase tracking-[0.2em]">頻道數據</span>
+                    <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                    <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Channel Data</span>
+                  </div>
+                </div>
+                <a href={liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-red-600/10 border border-red-500/20 px-4 py-2 rounded-xl group hover:bg-red-600/20 transition-all active:scale-95">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                  </span>
+                  <span className="text-[11px] font-black text-red-500 tracking-wider uppercase">最新直播連結</span>
+                  <Radio size={12} className="text-red-500" />
+                </a>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 px-1 text-left">
+                <Clock size={10} className="text-zinc-500" />
+                <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest italic block">數據更新時間：{lastUpdateTime}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-zinc-800/40 border border-white/5 p-6 rounded-3xl backdrop-blur-md shadow-2xl relative overflow-hidden group text-left">
+                  <div className="absolute top-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity"><User size={40} /></div>
+                  <span className="text-3xl font-black text-white/90 block mb-1 tracking-tighter">{targetSubs.toLocaleString()}</span>
+                  <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Subscribers</span>
+                </div>
+                <div className="bg-zinc-800/40 border border-white/5 p-6 rounded-3xl backdrop-blur-md shadow-2xl relative overflow-hidden group text-left">
+                  <div className="absolute top-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity"><Play size={40} /></div>
+                  <span className="text-3xl font-black text-white/90 block mb-1 tracking-tighter">{targetViews.toLocaleString()}</span>
+                  <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Total Views</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4 text-left">
+              <div className="flex items-center gap-2 px-1 mb-2">
+                <Play size={12} className="text-indigo-400" />
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em]">最新影片</span>
+                  <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                  <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Latest Videos</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-4">
+                {videoHighlights.map((video) => (
+                  <a key={video.id} href={video.url} target="_blank" rel="noreferrer" className="group relative block bg-zinc-800/30 border border-white/5 rounded-3xl overflow-hidden hover:border-indigo-500/30 transition-all shadow-xl">
+                    <div className="aspect-video relative overflow-hidden">
+                      <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-all duration-700 group-hover:scale-105" />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-black/60 backdrop-blur-md text-[8px] font-black text-white px-3 py-1 rounded-full uppercase tracking-widest border border-white/10">{video.tag}</span>
+                      </div>
+                    </div>
+                    <div className="p-6 flex items-center justify-between">
+                      <span className="font-bold text-sm text-zinc-300 group-hover:text-white transition-colors">{video.title}</span>
+                      <ExternalLink size={14} className="text-zinc-600 group-hover:text-indigo-400 transition-colors" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4 pb-10 text-left">
+              <div className="flex items-center gap-2 px-1 mb-2">
+                <Share2 size={12} className="text-orange-400" />
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-black text-orange-400 uppercase tracking-[0.2em]">社群鏈接</span>
+                  <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                  <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Social Links</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href={youtubeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 bg-zinc-800/50 border border-white/5 hover:bg-red-600/20 hover:border-red-600/30 rounded-2xl transition-all group">
+                  <div className="bg-red-600/10 p-3 rounded-xl text-red-500 group-hover:bg-red-600 group-hover:text-white transition-all"><Youtube size={20}/></div>
+                  <div><div className="text-xs font-bold text-white/90">YouTube</div><div className="text-[10px] text-zinc-500">阿羽Ayu</div></div>
+                </a>
+                <a href={igMainUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 bg-zinc-800/50 border border-white/5 hover:bg-pink-600/20 hover:border-pink-600/30 rounded-2xl transition-all group">
+                  <div className="bg-pink-600/10 p-3 rounded-xl text-pink-500 group-hover:bg-pink-600 group-hover:text-white transition-all"><Instagram size={20}/></div>
+                  <div><div className="text-xs font-bold text-white/90">Instagram (主帳)</div><div className="text-[10px] text-zinc-500">ken_kwok_yqdmg_0903</div></div>
+                </a>
+                <a href={igSubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 bg-zinc-800/50 border border-white/5 hover:bg-pink-600/20 hover:border-pink-600/30 rounded-2xl transition-all group">
+                  <div className="bg-pink-600/10 p-3 rounded-xl text-pink-500 group-hover:bg-pink-600 group-hover:text-white transition-all"><Instagram size={20}/></div>
+                  <div><div className="text-xs font-bold text-white/90">Instagram</div><div className="text-[10px] text-zinc-500">ayu_719.0903</div></div>
+                </a>
+                <a href={discordUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 p-4 bg-zinc-800/50 border border-white/5 hover:bg-indigo-500/20 hover:border-indigo-500/30 rounded-2xl transition-all group">
+                  <div className="bg-indigo-500/10 p-3 rounded-xl text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-all"><MessageSquare size={20}/></div>
+                  <div><div className="text-xs font-bold text-white/90">Discord群組</div><div className="text-[10px] text-zinc-500">交流社區</div></div>
+                </a>
+                <div onClick={copyEmail} className="flex items-center gap-4 p-4 bg-zinc-800/50 border border-white/5 hover:bg-indigo-600/20 hover:border-indigo-600/30 rounded-2xl transition-all group cursor-pointer sm:col-span-2">
+                  <div className="bg-indigo-600/10 p-3 rounded-xl text-indigo-500 group-hover:bg-indigo-600 group-hover:text-white transition-all"><Mail size={20}/></div>
+                  <div className="flex-1"><div className="text-xs font-bold text-white/90">電子郵箱</div><div className="text-[10px] text-zinc-500 truncate">{contactEmail}</div></div>
+                  <div className="text-zinc-600">{copied ? <Check size={14} className="text-green-500"/> : <Copy size={14}/>}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'about':
+        return (
+          <div className="space-y-12 animate-in slide-in-from-bottom-6 duration-700 pb-20 text-left">
+            <SectionHeaderHighlight icon={User} title="關於我" sub="About Me" colorClass="from-red-600/20 to-transparent" iconColor="text-red-400" />
+            <div className="relative bg-[#120d0d] border border-red-900/20 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 blur-[100px] rounded-full"></div>
+              <div className="relative space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-rose-400 p-[1px] shadow-lg">
+                    <div className="w-full h-full bg-[#201a1a] rounded-[15px] flex items-center justify-center text-red-300 shadow-inner">
+                      <Cpu size={22} />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-zinc-200 font-bold text-sm tracking-widest">核心特質</span>
+                    <span className="text-zinc-600 font-bold text-sm">/</span>
+                    <span className="text-zinc-500 font-bold text-xs tracking-[0.2em] uppercase">Identity</span>
+                  </div>
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold leading-tight text-white/90">
+                  經歷多輪人格分裂後，<br/>衍生出 <span className="text-red-400">二次元</span> 與 <span className="text-rose-400">三次元</span> 的存在。
+                </h3>
+                <div className="flex items-center">
+                  <div className="inline-flex items-center gap-6 px-8 py-3 bg-red-900/10 border border-red-500/10 rounded-2xl backdrop-blur-sm">
+                    <span className="text-red-400 text-sm font-bold tracking-widest">次元共生</span><Infinity size={16} className="text-zinc-600" /><span className="text-rose-400 text-sm font-bold tracking-widest">缺一不可</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-6">
+              <SectionHeaderHighlight icon={User} title="基本資料" sub="Profile Info" colorClass="from-red-600/20 to-transparent" iconColor="text-red-400" />
+              <div className="bg-zinc-800/40 border border-white/5 p-8 rounded-3xl backdrop-blur-xl relative overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 relative z-10">
+                  {[
+                    { label: '性別', value: '男' }, { label: '生日', value: '9月3日' },
+                    { label: '星座', value: '處女座' }, { label: '地區', value: '香港' },
+                    { label: '身高', value: '183.8cm' }, { label: '體重', value: '65kg' },
+                    { label: '職業', value: '半職 YouTuber' }, { label: '興趣', value: '遊戲、剪片、研究文字、心理學' },
+                  ].map((info, i) => (
+                    <div key={i} className="flex justify-between items-center py-4 border-b border-white/5 px-2">
+                      <span className="text-zinc-500 text-[10px] font-bold uppercase tracking-widest">{info.label}</span>
+                      <span className="font-medium text-zinc-300 text-sm text-right max-w-[60%]">{info.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="space-y-6">
+              <SectionHeaderHighlight icon={Trophy} title="里程碑" sub="Milestones" colorClass="from-red-600/20 to-transparent" iconColor="text-red-400" />
+              <div className="bg-zinc-800/40 border border-white/5 p-8 rounded-3xl backdrop-blur-xl">
+                <div className="relative ml-6 border-l border-white/5 space-y-10 pb-4">
+                  {milestones.map((item, index) => (
+                    <div key={index} className="relative pl-10 group">
+                      <div className="absolute -left-10 top-0">
+                         <div className="w-8 h-8 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-red-400 shadow-lg group-hover:scale-110 transition-transform">
+                           <Trophy size={14} />
+                         </div>
+                      </div>
+                      <div className="space-y-2 pt-1">
+                        <span className="text-[10px] font-black text-red-400/60 tracking-widest uppercase">{item.date}</span>
+                        <h3 className="text-lg font-bold text-white/90 group-hover:text-red-400 transition-colors">{item.title}</h3>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'team':
+        return (
+          <div className="space-y-12 animate-in fade-in duration-700 text-left pb-24">
+            <SectionHeaderHighlight icon={Users} title="團隊成員" sub="Our Team" colorClass="from-emerald-600/20 to-transparent" iconColor="text-emerald-400" />
+            
+            <div className="space-y-8">
+              <div className="flex items-center gap-3 px-1">
+                <Shield size={16} className="text-emerald-400" />
+                <div className="flex items-center gap-2">
+                  <span className="text-[12px] font-black text-white/90 uppercase tracking-[0.2em]">管理團隊</span>
+                  <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                  <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Management Team</span>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 gap-8">
+                {/* 阿羽 Ayu */}
+                <div className="bg-zinc-800/40 border border-emerald-500/20 rounded-[2.5rem] overflow-hidden group hover:border-emerald-500/40 transition-all shadow-2xl relative text-left">
+                   <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Shield size={80} /></div>
+                   <div className="p-8 space-y-6 relative z-10">
+                      <div className="flex flex-row items-start gap-6">
+                         <img src={avatarUrl} alt="阿羽Ayu" className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-2 border-emerald-500/30 object-cover shadow-xl group-hover:scale-105 transition-transform duration-500" />
+                         <div className="flex flex-col items-start text-left space-y-3">
+                            <div className="space-y-1">
+                               <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-400 transition-colors">阿羽Ayu</h3>
+                               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full mb-1">
+                                  <Crown size={12} className="text-amber-500" />
+                                  <span className="text-[10px] font-black text-amber-500 uppercase tracking-wider">阿羽頻道擁有者</span>
+                               </div>
+                            </div>
+                            <div className="flex flex-col gap-2 items-start">
+                               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                  <ShieldCheck size={12} className="text-emerald-400" />
+                                  <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider">團隊負責人</span>
+                               </div>
+                               <div className="flex flex-wrap justify-start gap-2">
+                                  {['內容總監', '剪輯師', '封面師', '字幕師', '攝影師', '個人網站編程師'].map((tag, i) => (
+                                     <span key={i} className="text-[9px] font-bold px-2 py-1 bg-zinc-900/80 text-zinc-400 rounded-md border border-white/5 tracking-tighter">#{tag}</span>
+                                  ))}
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <div className="space-y-4 p-5 bg-zinc-900/50 rounded-2xl border border-white/5 text-left">
+                         <div className="flex items-center gap-2 text-emerald-400/60">
+                            <PenTool size={12} />
+                            <span className="text-[10px] font-black uppercase tracking-widest">管理員簡介 / Bio</span>
+                         </div>
+                         <p className="text-sm text-zinc-400 leading-relaxed font-medium">
+                            獨自一個人擔當所有職位這種大場面根本不在話下，如果要做大做強，向著我的夢想發展，現在是時候建立一個強大的團隊了！
+                         </p>
+                         
+                         {/* 社群傳送門 - 阿羽 */}
+                         <div className="grid grid-cols-1 gap-2 pt-2">
+                           <a href={youtubeUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-2.5 bg-red-600/10 border border-red-500/20 rounded-xl hover:bg-red-600/20 transition-all group/link">
+                             <Youtube size={14} className="text-red-500" />
+                             <span className="text-[10px] font-black text-white/80 uppercase">YouTube</span>
+                           </a>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+
+                {/* 晝夜【阿羽弟弟】 */}
+                <div className="bg-zinc-800/40 border border-emerald-500/20 rounded-[2.5rem] overflow-hidden group hover:border-emerald-500/40 transition-all shadow-2xl relative text-left">
+                   <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Star size={80} /></div>
+                   <div className="p-8 space-y-6 relative z-10">
+                      <div className="flex flex-row items-start gap-6">
+                         <img src={brotherAvatarUrl} alt="晝夜" className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-2 border-emerald-500/30 object-cover shadow-xl group-hover:scale-105 transition-transform duration-500" />
+                         <div className="flex flex-col items-start text-left space-y-3">
+                            <div className="space-y-1">
+                               <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-400 transition-colors">晝夜【阿羽弟弟】</h3>
+                            </div>
+                            <div className="flex flex-col gap-2 items-start">
+                               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                  <ShieldCheck size={12} className="text-emerald-400" />
+                                  <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider">團隊第二負責人</span>
+                               </div>
+                               <div className="flex flex-wrap justify-start gap-2">
+                                  {['內容總監', '攝影師', '頻道助理', '社群管理'].map((tag, i) => (
+                                     <span key={i} className="text-[9px] font-bold px-2 py-1 bg-zinc-900/80 text-zinc-400 rounded-md border border-white/5 tracking-tighter">#{tag}</span>
+                                  ))}
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <div className="space-y-4 p-5 bg-zinc-900/50 rounded-2xl border border-white/5 text-left">
+                         <div className="flex items-center gap-2 text-emerald-400/60">
+                            <PenTool size={12} />
+                            <span className="text-[10px] font-black uppercase tracking-widest">管理員簡介 / Bio</span>
+                         </div>
+                         <p className="text-sm text-zinc-400 leading-relaxed font-medium">
+                            阿羽是誰？是我哥？在我面前，他的PUBG技術比我還要廢，這是事實(噓，別讓他知道我背地裡講他壞話)
+                         </p>
+                         
+                         {/* 社群傳送門 - 晝夜 */}
+                         <div className="grid grid-cols-1 gap-2 pt-2">
+                           <a href={brotherYoutubeUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-2.5 bg-red-600/10 border border-red-500/20 rounded-xl hover:bg-red-600/20 transition-all group/link">
+                             <Youtube size={14} className="text-red-500" />
+                             <span className="text-[10px] font-black text-white/80 uppercase">YouTube</span>
+                           </a>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div className="flex items-center gap-3 px-1">
+                <Palette size={16} className="text-emerald-400" />
+                <div className="flex items-center gap-2">
+                  <span className="text-[12px] font-black text-white/90 uppercase tracking-[0.2em]">美術團隊</span>
+                  <span className="text-[10px] text-zinc-600 font-bold">/</span>
+                  <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Art Team</span>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 gap-8">
+                {/* Yulin */}
+                <div className="bg-zinc-800/40 border border-emerald-500/20 rounded-[2.5rem] overflow-hidden group hover:border-emerald-500/40 transition-all shadow-2xl relative text-left">
+                   <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Palette size={80} /></div>
+                   <div className="p-8 space-y-6 relative z-10">
+                      <div className="flex flex-row items-start gap-6">
+                         <img src={yulinAvatarUrl} alt="Yulin" className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-2 border-emerald-500/30 object-cover shadow-xl group-hover:scale-105 transition-transform duration-500" />
+                         <div className="flex flex-col items-start text-left space-y-3">
+                            <div className="space-y-1">
+                               <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-400 transition-colors">Yulin</h3>
+                            </div>
+                            <div className="flex flex-col gap-2 items-start">
+                               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                                  <Star size={12} className="text-emerald-400" />
+                                  <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider">團隊元老級別繪師</span>
+                               </div>
+                               <div className="flex flex-wrap justify-start gap-2">
+                                  {['V皮繪師', '周邊繪師', '美術指導', '建模師'].map((tag, i) => (
+                                     <span key={i} className="text-[9px] font-bold px-2 py-1 bg-zinc-900/80 text-zinc-400 rounded-md border border-white/5 tracking-tighter">#{tag}</span>
+                                  ))}
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <div className="space-y-4 p-5 bg-zinc-900/50 rounded-2xl border border-white/5 text-left">
+                         <div className="flex items-center gap-2 text-emerald-400/60">
+                            <PenTool size={12} />
+                            <span className="text-[10px] font-black uppercase tracking-widest">成員簡介 / Bio</span>
+                         </div>
+                         <p className="text-sm text-zinc-400 leading-relaxed font-medium">
+                            只是一個愛畫畫創作和二次元的人，也有自己的oc world。請多多指教！
+                         </p>
+                         
+                         {/* 社群傳送門 - Yulin */}
+                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+                           <a href={yulinIgUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-2.5 bg-pink-600/10 border border-pink-500/20 rounded-xl hover:bg-pink-600/20 transition-all group/link">
+                             <Instagram size={14} className="text-pink-500" />
+                             <span className="text-[10px] font-black text-white/80 uppercase">Instagram</span>
+                           </a>
+                           <a href={yulinYoutubeUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-2.5 bg-red-600/10 border border-red-500/20 rounded-xl hover:bg-red-600/20 transition-all group/link">
+                             <Youtube size={14} className="text-red-500" />
+                             <span className="text-[10px] font-black text-white/80 uppercase">YouTube</span>
+                           </a>
+                           <a href={yulinXUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 p-2.5 bg-zinc-900/80 border border-white/10 rounded-xl hover:bg-white/10 transition-all group/link">
+                             <Twitter size={14} className="text-white" />
+                             <span className="text-[10px] font-black text-white/80 uppercase">X (Twitter)</span>
+                           </a>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'partners':
+        return (
+          <div className="space-y-12 animate-in fade-in duration-700 text-left pb-24">
+            <SectionHeaderHighlight icon={Handshake} title="合作夥伴" sub="Partners" colorClass="from-sky-600/20 to-transparent" iconColor="text-sky-400" />
+            <div className="grid grid-cols-1 gap-6">
+              <div className="bg-zinc-800/30 border border-sky-500/10 p-12 rounded-[2.5rem] flex flex-col items-center justify-center border-dashed text-zinc-600 transition-all hover:bg-sky-500/5 group">
+                <div className="w-16 h-16 rounded-3xl bg-zinc-900 border border-white/5 flex items-center justify-center text-sky-400/30 group-hover:text-sky-400/60 transition-all mb-6">
+                  <Handshake size={32} />
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-sm font-black tracking-[0.2em] text-zinc-400 uppercase group-hover:text-sky-400/80 transition-colors">合作名單後續公佈</span>
+                  <span className="text-[10px] font-bold tracking-[0.3em] text-zinc-600 uppercase">Partnership List / To Be Announced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'join':
+        return (
+          <div className="space-y-12 animate-in fade-in duration-700 text-left pb-24">
+            <SectionHeaderHighlight icon={UserPlus} title="加入我們" sub="Join Us" colorClass="from-purple-600/20 to-transparent" iconColor="text-purple-400" />
+            
+            <div className="bg-zinc-800/30 border border-purple-500/20 p-8 rounded-[2.5rem] relative overflow-hidden group">
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/10 blur-[80px] rounded-full"></div>
+              
+              <div className="relative space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-purple-600/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                    <ClipboardCheck size={22} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-black text-white/90 tracking-wider">工作室招募</span>
+                    <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest italic">Recruitment Form</span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <p className="text-zinc-400 text-sm leading-relaxed px-2">
+                    如果你對內容創作感興趣，想要與阿羽一起並肩作戰，歡迎填寫下方的申請表單。我們期待你的加入！
+                  </p>
+                  
+                  <div className="grid grid-cols-1 gap-4 mt-6">
+                    <a 
+                      href={googleFormUrl} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="group/btn relative overflow-hidden flex items-center justify-between p-6 bg-purple-600/10 border border-purple-500/30 rounded-3xl hover:bg-purple-600/20 transition-all active:scale-[0.98]"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-purple-600/20 flex items-center justify-center text-purple-400 group-hover/btn:bg-purple-500 group-hover/btn:text-white transition-all">
+                          <ExternalLink size={18} />
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-white font-bold text-base">立即填寫 Google 表單</span>
+                          <span className="text-[10px] text-purple-400/70 font-bold uppercase tracking-widest">Open in new tab</span>
+                        </div>
+                      </div>
+                      <ChevronRight size={20} className="text-purple-400 group-hover/btn:translate-x-1 transition-transform" />
+                    </a>
+                  </div>
+
+                  <div className="p-6 bg-zinc-900/50 border border-white/5 rounded-3xl mt-4 flex items-start gap-4">
+                    <div className="text-purple-400 mt-1"><Sparkles size={16} /></div>
+                    <div className="space-y-1">
+                      <h4 className="text-xs font-bold text-zinc-300">填寫須知</h4>
+                      <p className="text-[11px] text-zinc-500 leading-relaxed">請確保填寫正確的聯繫方式（如 Discord 或電郵），以便我們在篩選後能與你聯繫。期待看見你的創作熱情！</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'announcement':
+        return (
+          <div className="space-y-10 animate-in fade-in duration-700 text-left pb-24">
+            <SectionHeaderHighlight icon={Bell} title="最新公告" sub="Announcements" colorClass="from-orange-600/20 to-transparent" iconColor="text-orange-400" />
+            <div className="space-y-6">
+              {[
+                { 
+                  date: "2026/04/01", 
+                  title: "📢 網站大更新", 
+                  isSpecial: true, 
+                  content: "網站由 V2.2.260329 更新至 V2.260401，新增更多分頁，例如團隊成員、合作夥伴以及加入我們的分頁。各位可以看看阿羽的團隊成員以及合作夥伴都有誰，如果在熒幕前的你們想成為他們，也可以填寫表單以加入阿羽工作室！" 
+                },
+                { date: "2026/03/29", title: "✨ 新網站正式啟動", isSpecial: false, content: "全新阿羽個人網站正式啟用，為大家提供更優質的瀏覽體驗。" },
+                { date: "2026/03/28", title: "📢 正式回歸宣佈", content: "阿羽預計將於 5 月 1 日晚上 9 點正式展開回歸直播，敬請期待！" },
+                { date: "2026/02/16", title: "工作室解散公告", content: "太空工作室正式解散，阿羽將會以個人名義繼續發影片和直播，而影山會加入其他的工作室繼續發影片和直播，感謝各位對我們的支持！" }
+              ].map((news, idx) => (
+                <div key={idx} className={`bg-zinc-800/30 border p-8 rounded-[2rem] relative overflow-hidden group transition-all ${news.isSpecial ? 'border-orange-500/40 bg-orange-500/5' : 'border-white/5 hover:border-orange-500/20'}`}>
+                  <div className={`absolute top-0 left-0 w-1 h-full ${news.isSpecial ? 'bg-orange-400' : 'bg-zinc-700'}`}></div>
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-3 text-left">
+                      <div className={`w-8 h-8 rounded-lg bg-zinc-900 border border-white/5 flex items-center justify-center ${news.isSpecial ? 'text-orange-400' : 'text-zinc-600'}`}>
+                         <Bell size={14} />
+                      </div>
+                      <span className="text-[10px] font-black text-orange-400 tracking-widest uppercase">{news.date}</span>
+                    </div>
+                    {news.isSpecial && <span className="flex items-center gap-1 bg-orange-500 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase"><Sparkles size={8}/> New</span>}
+                  </div>
+                  <div className="ml-11">
+                    <h3 className={`text-lg font-bold mb-4 ${news.isSpecial ? 'text-orange-400' : 'text-white/90 group-hover:text-orange-400'}`}>{news.title}</h3>
+                    <div className="text-zinc-400 leading-relaxed text-sm whitespace-pre-wrap">{news.content}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case 'schedule':
+        return (
+          <div className="space-y-8 animate-in fade-in duration-700 text-left">
+            <SectionHeaderHighlight icon={Calendar} title="時間表" sub="Schedule" colorClass="from-amber-600/20 to-transparent" iconColor="text-amber-400" />
+            <div className="group relative bg-zinc-900/40 border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
+              <div className="relative p-2"><img src="https://github.com/user-attachments/assets/57a6548d-dede-4676-926a-e2782ed7d21e" alt="Schedule" className="w-full h-auto rounded-[2rem] opacity-90 group-hover:opacity-100 transition-opacity" /></div>
+              <div className="px-8 py-5 bg-black/20 backdrop-blur-md flex items-center justify-between">
+                <div className="flex items-center gap-4 text-left">
+                  <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/5 flex items-center justify-center text-amber-400"><Radio size={16} /></div>
+                  <div className="flex flex-col"><div className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></div><span className="text-[10px] font-black text-white/80 uppercase tracking-widest">每週直播預告</span></div><span className="text-[8px] text-zinc-500 font-bold uppercase tracking-widest">Weekly Stream Plan</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      default: return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0b] text-zinc-300 font-sans relative overflow-x-hidden selection:bg-indigo-500/30">
+      <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] overflow-hidden">
+        <div className="w-full h-full" style={{ backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05))', backgroundSize: '100% 4px, 3px 100%' }}></div>
+      </div>
+      
+      {isMenuOpen && <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[110]" onClick={() => setIsMenuOpen(false)}></div>}
+      
+      <div className={`fixed top-0 left-0 w-[280px] h-full bg-[#0d0d0f] border-r border-white/5 z-[120] p-8 space-y-12 transition-transform duration-500 ease-out ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col text-left"><span className="text-xs font-black text-indigo-400 tracking-widest uppercase">導覽選單</span><span className="text-[10px] text-zinc-600 uppercase">Explore</span></div>
+          <button onClick={() => setIsMenuOpen(false)} className="bg-zinc-800 p-2 rounded-xl text-zinc-400"><X size={18}/></button>
+        </div>
+        <nav className="flex flex-col gap-3">
+          {navItems.map((item) => (
+            <button key={item.id} onClick={() => handlePageChange(item.id)} className={`flex items-center gap-4 p-4 rounded-2xl border transition-all ${currentPage === item.id ? 'bg-indigo-600/10 border-indigo-500/30 text-indigo-400' : 'bg-transparent border-transparent text-zinc-500 hover:bg-white/5'}`}>
+              {item.icon}<span className="font-bold text-sm tracking-wide">{item.label}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <header className="sticky top-0 z-50 bg-[#0a0a0b]/80 backdrop-blur-3xl border-b border-white/5 px-6 h-20 flex items-center shadow-xl">
+        <div className="max-w-5xl mx-auto w-full flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <button onClick={() => setIsMenuOpen(true)} className="lg:hidden bg-zinc-800/50 p-2.5 rounded-xl text-zinc-300 border border-white/5 mr-1"><Menu size={22} /></button>
+            <div className="flex items-center gap-4 cursor-pointer group" onClick={() => handlePageChange('home')}>
+              <img src={avatarUrl} alt="Logo" className="w-10 h-10 rounded-xl border border-white/20 object-cover opacity-90 group-hover:opacity-100 transition-all shadow-[0_0_15px_rgba(255,255,255,0.05)]"/>
+              <div className="flex flex-col text-left"><span className="font-bold text-sm tracking-widest uppercase text-white/80">阿羽Ayu官方網站</span><span className="text-[8px] font-black text-indigo-400/40 tracking-[0.2em] uppercase">OFFICIAL WEBSITE</span></div>
+            </div>
+          </div>
+          
+          <nav className="hidden lg:block">
+            <ul className="flex items-center gap-2">
+              {navItems.map(item => (
+                <li key={item.id}>
+                  <button 
+                    onClick={() => handlePageChange(item.id)} 
+                    className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] transition-all flex items-center gap-2 ${currentPage === item.id ? 'text-indigo-400 bg-indigo-500/10 shadow-[0_0_15px_rgba(99,102,241,0.1)]' : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/5'}`}
+                  >
+                    <span className="opacity-60">{item.icon}</span>
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main className="max-w-xl mx-auto py-12 px-6 relative z-10 min-h-[60vh]">{renderContent()}</main>
+
+      <footer className="mt-20 border-t border-white/5 bg-[#0d0d0f] relative z-10 pt-16 pb-12 overflow-hidden text-left">
+        <div className="max-w-5xl mx-auto px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            <div className="md:col-span-5 space-y-6">
+              <div className="flex items-center gap-4">
+                <img src={avatarUrl} alt="Logo" className="w-12 h-12 rounded-2xl border border-white/10 grayscale-[0.2]" />
+                <div className="flex flex-col">
+                  <span className="text-lg font-black tracking-wider text-white/90">阿羽Ayu官方網站</span>
+                  <span className="text-[10px] font-bold text-zinc-600 tracking-widest uppercase italic">由其工作室團隊編輯</span>
+                </div>
+              </div>
+              <p className="text-sm text-zinc-500 leading-relaxed">
+                歡迎光臨阿羽的個人專屬空間。這裡紀錄了阿羽的創作里程碑、最新直播動態以及生活點滴。
+              </p>
+            </div>
+            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              <div className="space-y-4">
+                <h4 className="text-[10px] font-black text-indigo-400 tracking-[0.2em] uppercase">導覽</h4>
+                <ul className="space-y-2 text-sm text-zinc-500 font-medium">
+                  {navItems.slice(0, 4).map(item => (<li key={item.id}><button onClick={() => handlePageChange(item.id)} className="hover:text-white transition-colors">{item.label}</button></li>))}
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <h4 className="text-[10px] font-black text-orange-400 tracking-[0.2em] uppercase">更多</h4>
+                <ul className="space-y-2 text-sm text-zinc-500 font-medium">
+                  {navItems.slice(4).map(item => (<li key={item.id}><button onClick={() => handlePageChange(item.id)} className="hover:text-white transition-colors">{item.label}</button></li>))}
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <h4 className="text-[10px] font-black text-emerald-400 tracking-[0.2em] uppercase">法律條款</h4>
+                <ul className="space-y-2 text-sm text-zinc-500 font-medium">
+                  <li><a href={tosUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">服務條款</a></li>
+                  <li><a href={privacyUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">隱私權政策</a></li>
+                  <li><a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors">聯絡我們</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-[10px] font-bold text-zinc-600 tracking-widest uppercase">Copyright © 2026. Ayu Studio. All Rights Reserved.</p>
+            <span className="text-[10px] font-black text-zinc-800 tracking-[0.3em] uppercase">{buildVersion}</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
